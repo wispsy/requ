@@ -1,10 +1,31 @@
-# requ
+<table>
+  <tr>
+    <td valign="middle">
+      <img src="docs/assets/requ-avatar.png" width="75" alt="requ mark" />
+    </td>
+    <td valign="middle">
+      <h1>requ</h1>
+      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
+      <a href="https://pypi.org/project/requ/"><img src="https://img.shields.io/pypi/v/requ" alt="PyPI version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+    </td>
+  </tr>
+</table>
 
 Explicit, bounded HTTP(S) requests with Python's standard library. Python 3.14+;
 no runtime dependencies.
 
+## Quickstart
+
 ```sh
-pip install requ
+python -m pip install requ
+```
+
+Or in an existing evok project:
+
+```sh
+ev add requ
+ev install
 ```
 
 ```python
@@ -37,10 +58,7 @@ See [the API reference](docs/api.md) for the precise limits and error contract.
 API resources, credentials and GraphQL belong in a higher-level library such as
 [apiconn](https://github.com/wispsy/apiconn).
 
-Development: `uv sync`, then
-`uv run python -W error::ResourceWarning -m unittest discover -s tests -v`.
-Build and independently test both distributions with
-`uv run python scripts/check_distribution.py`.
+See [local and hosted verification](docs/native-toolchain.md).
 
 MIT.
 
