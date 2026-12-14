@@ -7,7 +7,7 @@ import threading
 import unittest
 from unittest.mock import Mock, patch
 
-from requ import Client, ContentEncodingError, HTTPStatusError, RedirectError, Response, ResponseLimitError, TransportError
+from requ import Client, ContentEncodingError, HTTPStatusError, RedirectError, ResponseLimitError, TransportError
 
 
 class Handler(BaseHTTPRequestHandler):

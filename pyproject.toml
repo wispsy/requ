@@ -2,7 +2,7 @@
 name = "requ"
 version = "0.2.0"
 description = "Bounded HTTP(S) requests with client-owned connection pooling"
-readme = "README.md"
+readme = "README-pypi.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [
@@ -10,6 +10,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = []
+keywords = ["http-client", "https", "connection-pool", "requests", "asyncio", "http11"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
@@ -25,8 +26,14 @@ Repository = "https://github.com/wispsy/requ"
 Issues = "https://github.com/wispsy/requ/issues"
 
 [build-system]
-requires = ["uv_build>=0.13.6,<0.14.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.1.1"]
+build-backend = "evok_build.backend"
 
-[tool.uv.build-backend]
+[tool.evok-build]
 source-include = ["tests/**", "docs/**", "scripts/**", "examples/**", "LICENSE", "README.md", "CHANGELOG.md"]
+
+[tool.evok.workspace]
+members = []
+
+[dependency-groups]
+native = ["peaches==0.7.0"]

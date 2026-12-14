@@ -1,27 +1,57 @@
 name: Release
 
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Upload a new version to PyPI after qualification
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: requ-pypi-release
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   checks:
+    if: ${{ github.ref_type == 'tag' }}
     name: Release checks
     uses: ./.github/workflows/checks.yaml
-    with:
-      release-tag: ${{ github.ref_name }}
-      upload-distributions: true
+
+  build:
+    name: Verify tagged distributions
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Require a tag on main
+        run: git merge-base --is-ancestor HEAD origin/main
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14'
+      - name: Build and verify exact artifacts with Evok
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python scripts/verify.py --mode distribution --tag "$RELEASE_TAG"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-distributions
+          path: .pilot-reports/
+          include-hidden-files: true
+          if-no-files-found: error
 
   publish:
     name: Publish to PyPI
-    needs: checks
+    if: ${{ inputs.publish && github.ref_type == 'tag' && github.ref_protected }}
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
@@ -33,6 +63,46 @@ jobs:
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: release-distributions
-          path: dist
+          path: release-download
+      - name: Verify downloaded receipt before publishing
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("release-download")
+          receipt = json.loads((root / "distribution-receipt.json").read_text())
+          files = sorted((root / "dist").iterdir())
+          if receipt["commit"] != os.environ["EXPECTED_SHA"] or {
+              p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files
+          } != receipt["sha256"]:
+              raise SystemExit("Qualified artifact identity mismatch")
+          PY
+      - name: Refuse an existing PyPI version
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          from urllib.error import HTTPError
+          from urllib.request import urlopen
+
+          tag = os.environ["RELEASE_TAG"]
+          if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit("Expected an explicit stable release tag")
+          try:
+              with urlopen(f"https://pypi.org/pypi/requ/{tag[1:]}/json", timeout=20):
+                  raise SystemExit(f"{tag} already exists on PyPI")
+          except HTTPError as exc:
+              if exc.code != 404:
+                  raise
+          PY
       - name: Publish verified distributions
         uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33 # release/v1
+        with:
+          packages-dir: release-download/dist/
