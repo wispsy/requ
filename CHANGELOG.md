@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Publish the project README as the package description.
+- Qualify releases using the locked Evok and Peaches profile, with manual hosted verification available.
+
 ## 0.2.0 (2026-11-16)
 
 - Add bounded Requests-style helpers and sessions, forms/multipart, response facades

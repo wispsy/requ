@@ -25,7 +25,7 @@ TEST_DATA_FILES = set()
 EXAMPLE_FILES = {'local_http.py'}
 DIAGNOSTIC_FILES = set()
 SOURCE_FILES = ({'README.md', 'LICENSE', 'CHANGELOG.md', 'docs/api.md',
-                 'scripts/check_distribution.py', 'scripts/verify.py', 'README-pypi.md',
+                 'scripts/check_distribution.py', 'scripts/verify.py',
                  'docs/native-toolchain.md', 'docs/assets/requ-avatar.png'}
                 | {f'src/{name}' for name in PACKAGE_FILES}
                 | {f'tests/{name}' for name in TEST_FILES}
