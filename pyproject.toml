@@ -1,8 +1,8 @@
 [project]
 name = "requ"
-version = "0.2.0"
+version = "0.2.1"
 description = "Bounded HTTP(S) requests with client-owned connection pooling"
-readme = "README-pypi.md"
+readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [

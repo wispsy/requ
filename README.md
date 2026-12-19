@@ -1,13 +1,13 @@
 <table>
   <tr>
     <td valign="middle">
-      <img src="docs/assets/requ-avatar.png" width="75" alt="requ mark" />
+      <img src="https://raw.githubusercontent.com/wispsy/requ/main/docs/assets/requ-avatar.png" width="75" alt="requ mark" />
     </td>
     <td valign="middle">
       <h1>requ</h1>
-      <a href="docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-manual-lightgrey" alt="CI 🍑: manual" /></a>
-      <a href="https://pypi.org/project/requ/"><img src="https://img.shields.io/pypi/v/requ" alt="PyPI version" /></a>
-      <a href="#quickstart"><img src="https://img.shields.io/badge/Python-3.14%2B-blue" alt="Python 3.14+" /></a>
+      <a href="https://github.com/wispsy/requ/blob/main/docs/native-toolchain.md"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/requ/"><img src="https://img.shields.io/pypi/v/requ" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -21,7 +21,7 @@ no runtime dependencies.
 python -m pip install requ
 ```
 
-Or in an existing evok project:
+Or in an existing [Evok](https://github.com/wispsy/evok) project:
 
 ```sh
 ev add requ
@@ -54,14 +54,6 @@ responses themselves contain only owned bytes. Always use a context or close the
 client when finished. GET/HEAD may follow bounded redirects; mutations return their
 redirect response without replay. Cross-origin redirect opt-in strips caller headers.
 
-See [the API reference](docs/api.md) for the precise limits and error contract.
-API resources, credentials and GraphQL belong in a higher-level library such as
-[apiconn](https://github.com/wispsy/apiconn).
-
-See [local and hosted verification](docs/native-toolchain.md).
-
-MIT.
-
 ## Requests-style calls
 
 Version 0.2.0 adds a bounded frontend for ordinary Requests-style usage:
@@ -84,5 +76,14 @@ with requ.Session(max_request_bytes=8_500_000) as session:
 The frontend supports forms, bounded multipart, case-insensitive response headers,
 owned content, request exceptions and explicit session cookies. Native Client and
 AsyncClient retain their original API and safety policies. See the
-[supported frontend contract](docs/api.md#requests-style-frontend-020)
+[supported frontend contract](https://github.com/wispsy/requ/blob/main/docs/api.md#requests-style-frontend-020)
 for differences from Requests and unsupported options.
+
+## Further documentation
+
+- [API reference and limits](https://github.com/wispsy/requ/blob/main/docs/api.md)
+- [Development and verification](https://github.com/wispsy/requ/blob/main/docs/native-toolchain.md)
+- [Changelog](https://github.com/wispsy/requ/blob/main/CHANGELOG.md)
+- [MIT license](https://github.com/wispsy/requ/blob/main/LICENSE)
+
+API resources, credentials and GraphQL are provided by [apiconn](https://github.com/wispsy/apiconn).

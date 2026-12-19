@@ -20,7 +20,7 @@ __all__ = [
     'TransportError', 'TransportTimeoutError', 'ClientClosedError', 'PoolTimeoutError',
 ]
 
-__version__ = '0.2.0'
+__version__ = '0.2.1'
 
 type JSONValue = None | bool | int | float | str | list[JSONValue] | dict[str, JSONValue]
 
